@@ -1002,7 +1002,7 @@ const phaseBadge = (k) => PICON[k] || phaseNum(k);
 const nextPhase = (k) => { const i = PORD.indexOf(k); return i >= 0 && i + 1 < PORD.length ? PORD[i + 1] : null; };
 function getSeen() { try { return JSON.parse(localStorage.getItem('wwm-seen') || '{}'); } catch (e) { return {}; } }
 function setSeen(id) { try { const s = getSeen(); s[id] = 1; localStorage.setItem('wwm-seen', JSON.stringify(s)); } catch (e) { } }
-const MDC_MESTRE = ['8HEM-QTYR'];
+const MDC_MESTRE = []; // teste: bloqueado (antes: '8HEM-QTYR')
 const LIBERA_TUDO = (function(){ try { return MDC_MESTRE.indexOf(localStorage.getItem('mdc_id')||'') >= 0; } catch(e) { return false; } })();
 function levelState() {
   const best = getBest(), seen = getSeen(), unl = getUnl(), locked = new Set(); let open = true;
