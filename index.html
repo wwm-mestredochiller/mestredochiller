@@ -1002,8 +1002,8 @@ const phaseBadge = (k) => PICON[k] || phaseNum(k);
 const nextPhase = (k) => { const i = PORD.indexOf(k); return i >= 0 && i + 1 < PORD.length ? PORD[i + 1] : null; };
 function getSeen() { try { return JSON.parse(localStorage.getItem('wwm-seen') || '{}'); } catch (e) { return {}; } }
 function setSeen(id) { try { const s = getSeen(); s[id] = 1; localStorage.setItem('wwm-seen', JSON.stringify(s)); } catch (e) { } }
-const MDC_MESTRE = ['8HEM-QTYR','S7ZP-QTPC']; // iPhone e Android do Wilson
-const LIBERA_TUDO = true; // todas as fases liberadas para todos (pedido do Wilson 28/12)
+const MDC_MESTRE = ['8HEM-QTYR']; // só o iPhone do Wilson (administrador)
+const LIBERA_TUDO = (function(){ try { return MDC_MESTRE.indexOf(localStorage.getItem('mdc_id')||'') >= 0; } catch(e) { return false; } })();
 function levelState() {
   const best = getBest(), seen = getSeen(), unl = getUnl(), locked = new Set(); let open = true;
   const lv = LEVELS.map((L, li) => {
@@ -1017,6 +1017,7 @@ function levelState() {
   if (!emOpen) emItems.forEach((s) => locked.add(s));
   return { lv, locked, best, seen, emItems, emOpen };
 }
+function finalOpen() { if (LIBERA_TUDO) return true; const { lv, best, emItems } = levelState(); return lv.every((x) => x.done >= x.items.length) && emItems.every((s) => best[PHASES[+s.split(':')[1]].id]); }
 const isLocked = (kind, id) => levelState().locked.has(kind + ':' + id);
 function introHTML() {
   const X = LES.ct; if (!X || !X.steps || !X.steps.length) return '';
@@ -1299,13 +1300,13 @@ const num = (v) => { const n = parseFloat(String(v).replace(/\./g, '').replace('
 const fmt = (n, d = 2) => n.toLocaleString('pt-BR', { maximumFractionDigits: d });
 function toolsHTML() {
   const p = getPass();
-  return `<div class="lvl"><i style="background:#8e5bd6"></i><span>Ferramentas</span></div>
+  return `<div class="lvl"><i style="background:#8e5bd6"></i><span>Ferramentas de consulta</span></div>
   <button class="ph lesson" data-m="alm"><span class="n">🚨</span><span><h3>Consulta de alarmes</h3><p>Digite o código e veja o que significa, a causa provável e o que verificar. Chiller parafuso, centrífugo e scroll, GHP e VRF: Carrier, Hitachi, LG e Panasonic.</p><div class="st">Ferramenta · Novo!</div></span></button>
   <button class="ph lesson" data-m="calc"><span class="n">🧮</span><span><h3>Calculadoras de bolso</h3><p>psi ↔ bar, TR ↔ kW, TR ↔ kcal/h, °F ↔ °C, vácuo e superaquecimento/subresfriamento.</p><div class="st">Ferramenta</div></span></button>
   <button class="ph lesson" data-m="pt"><span class="n">📊</span><span><h3>Tabela P-T de fluidos</h3><p>Pressão × temperatura de R-22, R-134a, R-410A, R-32, R-404A, R-407C e R-1234ze, com cálculo de SH e SC.</p><div class="st">Ferramenta</div></span></button>
   <div class="lvl"><i style="background:#d99a00"></i><span>Prova e ranking</span></div>
-  <button class="ph lesson" data-m="quiz"><span class="n">🏆</span><span><h3>Prova final + certificado</h3><p>${NQ} perguntas sorteadas. Acerte 70% e ganhe o certificado Técnico Master WWM com o seu nome.</p><div class="st">${p ? '✓ Aprovado com ' + p.pct + '%' : 'Prova'}</div></span></button>
-  <button class="ph lesson" data-m="send"><span class="n">📲</span><span><h3>Enviar meus pontos</h3><p>Manda seu nome, pontos e estrelas no WhatsApp da equipe pro ranking.</p><div class="st">Ranking</div></span></button>`;
+  ${finalOpen() ? `<button class="ph lesson" data-m="quiz"><span class="n">🏆</span><span><h3>Prova final + certificado</h3><p>${NQ} perguntas sorteadas. Acerte 70% e ganhe o certificado Técnico Master WWM com o seu nome.</p><div class="st">${p ? '✓ Aprovado com ' + p.pct + '%' : 'Prova'}</div></span></button>
+  <button class="ph lesson" data-m="send"><span class="n">📲</span><span><h3>Enviar meus pontos</h3><p>Manda seu nome, pontos e estrelas no WhatsApp da equipe pro ranking.</p><div class="st">Ranking</div></span></button>` : `<div class="ph soon"><span class="n">\ud83d\udd12</span><span><h3>Prova final + certificado</h3><p>Abre quando voc\u00ea terminar todas as aulas e fases dos n\u00edveis.</p></span></div><div class="ph soon"><span class="n">\ud83d\udd12</span><span><h3>Enviar meus pontos</h3><p>Abre junto com a prova final.</p></span></div>`}`;
 }
 function modeHead(t) { if (S.mode === 'quiz') loadArt('quiz', QUIZSVG); else loadArt('tool', TOOLSVG); fxClear(); $('#prog').innerHTML = ''; $('#htitle').textContent = t; }
 function certURL(name, pct) {
@@ -1339,7 +1340,7 @@ function ptRender() {
   const PTD = window.PT; if (!PTD) { P.innerHTML = '<p>Tabela indisponível.</p>'; return; }
   const FL = Object.keys(PTD.f);
   if (!PTD.f[S.ptf]) S.ptf = 'R-410A'; if (!S.ptu) S.ptu = 'psi'; if (!S.psm) S.psm = 'sh';
-  P.innerHTML = `<p class="step">Ferramentas</p><h2 id="title">Tabela pressão × temperatura</h2><p class="hint" style="text-align:left">Pressão manométrica. Valores de saturação calculados; na dúvida, confira o manual do fabricante.</p>
+  P.innerHTML = `<p class="step">Ferramentas de consulta</p><h2 id="title">Tabela pressão × temperatura</h2><p class="hint" style="text-align:left">Pressão manométrica. Valores de saturação calculados; na dúvida, confira o manual do fabricante.</p>
     <div class="chips">${FL.map((f) => `<button class="chip" data-f="${f}">${f}</button>`).join('')}</div>
     <div class="chips"><button class="chip" data-u="psi">psi</button><button class="chip" data-u="bar">bar</button></div>
     <div class="game"><b>Temperatura → pressão</b><label><small>Temperatura de saturação (°C)</small><input class="inp" id="pti" inputmode="decimal" placeholder="ex.: 5"></label><p class="hint main" id="pto">&nbsp;</p></div>
@@ -1412,7 +1413,7 @@ function modeRender() {
     modeHead('Consulta de alarmes');
     if (!window.ALM) { P.innerHTML = '<p>Lista indisponível.</p>'; return; }
     if (!S.ab) S.ab = (window.ALM.find((x) => x.t === 'paraf') || window.ALM[0]).id;
-    P.innerHTML = `<p class="step">Ferramentas</p><h2 id="title">Consulta de alarmes</h2>
+    P.innerHTML = `<p class="step">Ferramentas de consulta</p><h2 id="title">Consulta de alarmes</h2>
       <p class="hint" style="text-align:left;margin:0 0 4px"><b>Equipamento</b></p><div class="chips">${ALMT.filter((t) => window.ALM.some((b) => b.t === t[0])).map((t) => `<button class="chip" data-at="${t[0]}">${t[1]}</button>`).join('')}</div>
       <p class="hint" style="text-align:left;margin:8px 0 4px"><b>Marca</b></p><div class="chips">${window.ALM.map((b) => `<button class="chip" data-ab="${b.id}">${b.n}</button>`).join('')}</div>
       <p class="hint" id="amod" style="text-align:left;font-weight:800"></p>
@@ -1423,7 +1424,7 @@ function modeRender() {
   }
   if (S.mode === 'calc') {
     modeHead('Calculadoras');
-    P.innerHTML = `<p class="step">Ferramentas</p><h2 id="title">Calculadoras de bolso</h2>
+    P.innerHTML = `<p class="step">Ferramentas de consulta</p><h2 id="title">Calculadoras de bolso</h2>
       ${CONV.map((c, i) => `<div class="game"><b>${c[0]}</b><div class="cv"><label><small>${c[1]}</small><input inputmode="decimal" data-cv="${i}" data-s="a" placeholder="0"></label><span>⇄</span><label><small>${c[2]}</small><input inputmode="decimal" data-cv="${i}" data-s="b" placeholder="0"></label></div></div>`).join('')}
       <div class="game"><b>Superaquecimento / subresfriamento</b><div class="cv"><label><small>Saturação (°C)</small><input inputmode="decimal" id="csat" placeholder="0"></label><span></span><label><small>Tubo (°C)</small><input inputmode="decimal" id="ctub" placeholder="0"></label></div><p class="hint main" id="cres">Digite a saturação e a temperatura do tubo.</p><p class="hint">Referência geral: 4 a 10 K. Siga sempre o valor do fabricante.</p></div>`;
     P.querySelectorAll('[data-cv]').forEach((inp) => inp.addEventListener('input', () => { const c = CONV[+inp.dataset.cv], v = num(inp.value), other = P.querySelector(`[data-cv="${inp.dataset.cv}"][data-s="${inp.dataset.s === 'a' ? 'b' : 'a'}"]`); other.value = v === null ? '' : fmt(inp.dataset.s === 'a' ? c[3](v) : c[4](v), c[2] === 'kcal/h' && inp.dataset.s === 'a' ? 0 : 2); }));
@@ -1491,7 +1492,7 @@ function modeClick(e) {
   if (b.id === 'qprac') { startMode(S.eq ? 'eq:' + S.eq : 'fq'); return; }
   if (b.id === 'qmenu') { goMenu(); return; }
 }
-function startMode(m) { say(''); if (m.startsWith('eq:')) { const k = m.slice(3); S = { p: -3, mode: 'quiz', prac: true, eq: k, qs: shuffle(EQB[k]).slice(0, EQ_N), qi: 0, qc: 0, qa: null, cert: null }; render(); window.scrollTo(0, 0); return; } if (m === 'fq') { S = { p: -3, mode: 'quiz', prac: true, qs: shuffle(HQF).slice(0, 8), qi: 0, qc: 0, qa: null, cert: null }; render(); window.scrollTo(0, 0); return; } S = m === 'quiz' ? { p: -3, mode: 'quiz', qs: shuffle(shuffle(QB.concat(HQ[0], HQ[1], HQ[2], HQF)).slice(0, NQ - 3).concat(genN(3))), qi: 0, qc: 0, qa: null, cert: null } : { p: -3, mode: m }; render(); window.scrollTo(0, 0); }
+function startMode(m) { say(''); if ((m === 'quiz' || m === 'send') && !finalOpen()) { goMenu(); return; } if (m.startsWith('eq:')) { const k = m.slice(3); S = { p: -3, mode: 'quiz', prac: true, eq: k, qs: shuffle(EQB[k]).slice(0, EQ_N), qi: 0, qc: 0, qa: null, cert: null }; render(); window.scrollTo(0, 0); return; } if (m === 'fq') { S = { p: -3, mode: 'quiz', prac: true, qs: shuffle(HQF).slice(0, 8), qi: 0, qc: 0, qa: null, cert: null }; render(); window.scrollTo(0, 0); return; } S = m === 'quiz' ? { p: -3, mode: 'quiz', qs: shuffle(shuffle(QB.concat(HQ[0], HQ[1], HQ[2], HQF)).slice(0, NQ - 3).concat(genN(3))), qi: 0, qc: 0, qa: null, cert: null } : { p: -3, mode: m }; render(); window.scrollTo(0, 0); }
 function render() {
   const inMenu = S.p < 0 && !S.lesson && !S.mode;
   $('#back').style.display = inMenu ? 'none' : '';
