@@ -1608,7 +1608,7 @@ function showTargets(ids, done = []) {
 }
 function nextSub() {
   const st = PH().steps[S.i];
-  cancelAnimationFrame(raf); $('#tgs').innerHTML = '';
+  cancelAnimationFrame(raf); $('#tgs').innerHTML = ''; { const sv = $('#tgs').ownerSVGElement; if (sv) sv.onpointerup = null; }
   S.g++; S.val = null;
   if (S.g >= st.game.length) { S.ph = 'done'; beep(true); render(); }
   else startGame();
@@ -1635,6 +1635,8 @@ function startGame() {
       else showTargets(gm.ids, done);
     };
     tg.onclick = (e) => { const t = e.target.closest('.tg'); if (t) hit(t); };
+    const svg = tg.ownerSVGElement;
+    if (svg) svg.onpointerup = (e) => { if (!tg.onclick || !$('#tgs') || $('#tgs') !== tg) { svg.onpointerup = null; return; } try { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(tg.getScreenCTM().inverse()); let best = null, bd = 28; gm.ids.forEach((id) => { if (done.includes(id)) return; const [x, y] = TP[id], d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = id; } }); if (best) { const t = tg.querySelector('.tg[data-id="' + best + '"]'); if (t) hit(t); } } catch (er) { } };
     tg.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('.tg'); if (t) hit(t); } };
   }
   if (gm.type === 'hold') holdGame(gm, G);
