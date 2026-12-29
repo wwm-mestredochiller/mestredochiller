@@ -1003,7 +1003,7 @@ const nextPhase = (k) => { const i = PORD.indexOf(k); return i >= 0 && i + 1 < P
 function getSeen() { try { return JSON.parse(localStorage.getItem('wwm-seen') || '{}'); } catch (e) { return {}; } }
 function setSeen(id) { try { const s = getSeen(); s[id] = 1; localStorage.setItem('wwm-seen', JSON.stringify(s)); } catch (e) { } }
 const MDC_MESTRE = ['8HEM-QTYR','S7ZP-QTPC']; // iPhone e Android do Wilson
-const LIBERA_TUDO = (function(){ try { return MDC_MESTRE.indexOf(localStorage.getItem('mdc_id')||'') >= 0; } catch(e) { return false; } })();
+const LIBERA_TUDO = true; // todas as fases liberadas para todos (pedido do Wilson 28/12)
 function levelState() {
   const best = getBest(), seen = getSeen(), unl = getUnl(), locked = new Set(); let open = true;
   const lv = LEVELS.map((L, li) => {
