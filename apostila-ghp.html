@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apostila WWM · GHP</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root{--g:#1ea84b;--gd:#0b3d2a;--ink:#13201a;--mut:#4f6158;--bg:#eef3ef;--card:#fff;--acc:#ff7a1a;--line:#d6e2da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+header a{color:#fff;text-decoration:none;font-weight:800;font-size:15px;background:rgba(255,255,255,.18);border-radius:22px;padding:8px 14px}
+header b{font-size:18px;flex:1}
+header button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:22px;padding:8px 14px;font:800 15px system-ui}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.cover{background:var(--gd);color:#fff;border-radius:22px;padding:26px 22px;margin-bottom:16px}
+.cover small{color:#9fd6b4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.cover h1{margin:6px 0 8px;font-size:30px;line-height:1.15}
+.cover p{margin:0;color:#cfe7d8}
+.toc{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.toc h2{margin:0 0 8px;font-size:18px}
+.toc ol{margin:0;padding-left:22px}.toc li{margin:4px 0}.toc a{color:var(--gd);font-weight:600;text-decoration:none}
+details{background:var(--card);border-radius:18px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:16px 46px 16px 18px;font-weight:800;font-size:19px;position:relative;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:var(--g);font-weight:700}
+details[open] summary::after{content:"–"}
+summary span{display:block;color:var(--g);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.sec{padding:0 18px 18px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--gd)}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#e3f1e8}
+.box{background:#fff4e8;border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px;margin:12px 0}
+.ok{background:#e6f5ec;border-left-color:var(--g)}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3ef;border-radius:8px;padding:8px 10px;display:block;margin:8px 0;font-size:15px}
+.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:24px}
+@media print{header,.toc{display:none}details{break-inside:avoid-page}body{background:#fff}details>.sec{display:block}}
+</style>
+</head>
+<body><script src="ativ.js"></script>
+<header><a href="./">‹ App</a><b>Apostila · GHP</b><button id="pr" type="button">Salvar PDF</button></header>
+<main>
+<div class="cover"><small>Academia WWM · Apostila 2</small><h1>GHP: ar-condicionado com motor a gás</h1><p>Material próprio da WWM Eficiência Energética para consulta e estudo. Use junto com as aulas do app e, no serviço, siga sempre o manual do fabricante do equipamento.</p></div>
+
+<nav class="toc"><h2>Sumário</h2><ol>
+<li><a href="#g1">O que é o GHP e onde ele faz sentido</a></li>
+<li><a href="#g2">Como o GHP funciona</a></li>
+<li><a href="#g3">Partes da unidade externa</a></li>
+<li><a href="#g4">Alimentação de gás</a></li>
+<li><a href="#g5">O motor: ignição, ar, óleo e arrefecimento</a></li>
+<li><a href="#g6">Escape e condensado</a></li>
+<li><a href="#g7">Circuito frigorífico e unidades internas</a></li>
+<li><a href="#g8">Partida e leituras de operação</a></li>
+<li><a href="#g9">Manutenção por horas de motor</a></li>
+<li><a href="#g10">Diagnóstico por sintoma</a></li>
+<li><a href="#g11">Segurança no serviço</a></li>
+</ol></nav>
+
+<details id="g1" open><summary><span>Capítulo 1</span>O que é o GHP e onde ele faz sentido</summary><div class="sec">
+<p>GHP vem de <i>Gas Heat Pump</i>: bomba de calor a gás. É um sistema do tipo VRF (várias unidades internas ligadas a uma unidade externa por tubulação de fluido refrigerante), com uma diferença: o compressor não é girado por motor elétrico, e sim por um <b>motor de combustão a gás</b>, natural ou GLP, conforme o modelo.</p>
+<h3>Por que escolher GHP</h3>
+<ul><li><b>Pouca demanda elétrica:</b> o motor a gás faz o trabalho pesado. A unidade usa eletricidade só para comando, ventiladores e bombas. Bom para prédios com limite de potência elétrica ou energia cara no horário de ponta.</li>
+<li><b>Aquecimento eficiente:</b> o calor do motor (da água de arrefecimento e do escape) é aproveitado no modo aquecimento e para degelo.</li>
+<li><b>Alguns modelos geram energia</b> ou aquecem água, aproveitando o mesmo motor.</li></ul>
+<h3>O que pesa contra</h3>
+<ul><li>Precisa de rede de gás com vazão e pressão adequadas.</li>
+<li>Tem manutenção de motor: velas, óleo, filtros, correias e revisões por horas de funcionamento.</li>
+<li>Gera gases de escape e condensado ácido, que precisam de saída e tratamento corretos.</li></ul>
+</div></details>
+
+<details id="g2"><summary><span>Capítulo 2</span>Como o GHP funciona</summary><div class="sec">
+<p>Pense em duas máquinas trabalhando juntas dentro da unidade externa:</p>
+<ol><li><b>O motor a gás:</b> um motor de ciclo Otto (quatro tempos, com vela), parecido com o de um carro, mas feito para trabalhar muitas horas em rotação controlada.</li>
+<li><b>O ciclo de refrigeração:</b> o mesmo do VRF. Compressor, condensador, expansão e evaporador, com válvula de 4 vias para inverter entre refrigeração e aquecimento.</li></ol>
+<p>O motor gira o compressor (em geral por correia e embreagem eletromagnética). Para mudar a capacidade, o controle muda a <b>rotação do motor</b>, como o inverter muda a rotação do compressor num VRF elétrico. Em alguns modelos há dois compressores e a embreagem liga ou desliga um deles conforme a carga.</p>
+<h3>Recuperação de calor</h3>
+<p>A água de arrefecimento do motor passa por um trocador e entrega calor ao fluido refrigerante. No aquecimento isso aumenta a capacidade e ajuda no degelo da serpentina externa, que costuma ser mais rápido do que num VRF elétrico.</p>
+<div class="box ok"><b>Resumo:</b> do lado frigorífico, o GHP se comporta como um VRF. Do lado mecânico, ele tem os cuidados de um motor a combustão.</div>
+</div></details>
+
+<details id="g3"><summary><span>Capítulo 3</span>Partes da unidade externa</summary><div class="sec">
+<table><tr><th>Parte</th><th>Função</th></tr>
+<tr><td>Motor a gás</td><td>Gira o compressor</td></tr>
+<tr><td>Regulador de gás e válvulas solenoides</td><td>Corta e dosa o gás para o motor</td></tr>
+<tr><td>Corpo de borboleta / misturador</td><td>Mistura ar e gás e controla a potência</td></tr>
+<tr><td>Ignição: bobinas, cabos e velas</td><td>Faz a centelha na hora certa</td></tr>
+<tr><td>Sensores de posição (rotação e fase)</td><td>Dizem ao controle a posição do virabrequim</td></tr>
+<tr><td>Filtro de ar</td><td>Protege o motor contra poeira</td></tr>
+<tr><td>Sistema de óleo (cárter, filtro, reservatório de reposição)</td><td>Lubrifica o motor; muitos modelos repõem óleo automaticamente</td></tr>
+<tr><td>Circuito de arrefecimento (bomba, radiador, válvulas, reservatório)</td><td>Controla a temperatura do motor e leva calor para o ciclo</td></tr>
+<tr><td>Escape, silenciador e dreno de condensado</td><td>Tira os gases e a água condensada da queima</td></tr>
+<tr><td>Correia e embreagem</td><td>Transmitem a força do motor ao compressor</td></tr>
+<tr><td>Compressor(es), separador de óleo, 4 vias, trocadores, ventiladores</td><td>Parte frigorífica, como num VRF</td></tr>
+<tr><td>Motor de partida e bateria ou partida elétrica dedicada</td><td>Dá a partida no motor (varia conforme o modelo)</td></tr>
+<tr><td>Placa de controle e display</td><td>Comando, proteções e códigos de alarme</td></tr></table>
+</div></details>
+
+<details id="g4"><summary><span>Capítulo 4</span>Alimentação de gás</summary><div class="sec">
+<ul><li><b>Tipo de gás:</b> o equipamento vem preparado para gás natural ou GLP. Não troque sem o kit e a regulagem do fabricante.</li>
+<li><b>Pressão de alimentação:</b> deve ficar dentro da faixa do manual, medida na entrada da unidade, com o motor parado (pressão estática) e funcionando em carga (pressão dinâmica). Queda grande com o motor rodando indica tubulação subdimensionada, regulador ruim ou vazão insuficiente.</li>
+<li><b>Registro, filtro e regulador da rede:</b> registro fechado ou meio fechado e filtro sujo são causas clássicas de falha de partida e de motor que morre em carga.</li>
+<li><b>Ar na tubulação:</b> depois de obra ou troca de medidor, a linha pode ter ar e o motor demora a pegar. A purga da linha de gás é serviço da empresa responsável pela instalação de gás.</li></ul>
+<div class="box"><b>Teste de vazamento de gás:</b> só com espuma própria ou detector. Nunca com chama. Sentiu cheiro de gás: não acione interruptores, feche o registro, ventile e afaste as pessoas.</div>
+</div></details>
+
+<details id="g5"><summary><span>Capítulo 5</span>O motor: ignição, ar, óleo e arrefecimento</summary><div class="sec">
+<h3>Ignição</h3>
+<p>Velas gastas, com folga aberta ou carbonizadas causam falha de partida, motor falhando e perda de potência. Bobinas e cabos com fuga de corrente dão o mesmo sintoma, principalmente com umidade. O sensor de posição do virabrequim, sujo ou com folga errada, impede a partida porque o controle não sabe quando soltar a faísca.</p>
+<h3>Ar</h3>
+<p>Filtro de ar sujo deixa a mistura rica, derruba a potência e suja as velas. Em locais com muita poeira o filtro precisa de atenção antes do prazo.</p>
+<h3>Óleo do motor</h3>
+<ul><li>Use o óleo especificado pelo fabricante para motor a gás. Óleo de carro comum não serve.</li>
+<li>Muitos GHP têm reservatório de reposição automática. Confira o nível do reservatório e o funcionamento do sistema de reposição.</li>
+<li>Consumo de óleo maior que o normal, óleo escuro demais ou com água merece investigação (anéis, junta, válvulas).</li></ul>
+<h3>Arrefecimento</h3>
+<ul><li>Use o líquido de arrefecimento indicado, na concentração certa. Água pura corrói e pode congelar em regiões frias.</li>
+<li>Nível baixo, bomba d'água com defeito, mangueira vazando ou radiador obstruído levam a alarme de temperatura alta do motor.</li>
+<li>Nunca abra o reservatório pressurizado com o motor quente.</li></ul>
+</div></details>
+
+<details id="g6"><summary><span>Capítulo 6</span>Escape e condensado</summary><div class="sec">
+<p>A queima do gás produz gás carbônico, vapor de água e, em menor quantidade, monóxido de carbono. Parte do vapor condensa no escape e forma um condensado <b>ácido</b>.</p>
+<ul><li>A saída do escape precisa estar livre e longe de janelas, tomadas de ar e áreas com gente.</li>
+<li>O dreno de condensado não pode entupir. Entupido, a água volta para o silenciador, o motor perde desempenho e podem surgir alarmes.</li>
+<li>Muitos fabricantes usam um <b>neutralizador</b> (caixa com material que corrige o pH) antes de descartar o condensado. O material se gasta e deve ser reposto no prazo.</li></ul>
+<div class="box"><b>Monóxido de carbono não tem cheiro.</b> Unidade instalada em local fechado ou com escape voltando para ambiente ocupado é risco grave. Use detector de CO quando trabalhar perto do escape em área fechada.</div>
+</div></details>
+
+<details id="g7"><summary><span>Capítulo 7</span>Circuito frigorífico e unidades internas</summary><div class="sec">
+<p>A parte frigorífica segue as regras do VRF:</p>
+<ul><li><b>Tubulação:</b> diâmetros, comprimentos e desníveis dentro dos limites do manual. Use as derivações (refnets/joints) do próprio fabricante, na posição correta.</li>
+<li><b>Solda com nitrogênio</b> passando por dentro, teste de estanqueidade com nitrogênio na pressão do manual e <b>vácuo</b> bem feito (em geral abaixo de 500 mícrons, com teste de retenção).</li>
+<li><b>Carga adicional:</b> calculada pelo comprimento e diâmetro da linha de líquido, conforme a tabela do fabricante, e anotada na etiqueta da unidade. Blends como o R-410A são carregados na fase líquida.</li>
+<li><b>Comunicação:</b> o cabo de comunicação entre unidades internas e externa usa a polaridade e o tipo de cabo pedidos, longe dos cabos de força. Endereçamento automático ou manual feito antes de operar.</li>
+<li><b>Dreno das evaporadoras</b> com caimento e sem contra-queda.</li></ul>
+</div></details>
+
+<details id="g8"><summary><span>Capítulo 8</span>Partida e leituras de operação</summary><div class="sec">
+<h3>Antes da primeira partida</h3>
+<ul><li>Registros de gás abertos e pressão de gás conferida.</li>
+<li>Óleo do motor e líquido de arrefecimento nos níveis certos.</li>
+<li>Válvulas de serviço do circuito frigorífico abertas.</li>
+<li>Alimentação elétrica correta e aquecedores (quando houver) energizados pelo tempo pedido no manual.</li>
+<li>Endereçamento e teste de comunicação concluídos.</li></ul>
+<h3>Leituras para anotar</h3>
+<table><tr><th>Anotar</th><th>Por quê</th></tr>
+<tr><td>Horas de motor e número de partidas</td><td>Planejar a manutenção por horas</td></tr>
+<tr><td>Rotação do motor</td><td>Carga e controle de capacidade</td></tr>
+<tr><td>Pressão de gás estática e dinâmica</td><td>Alimentação de gás</td></tr>
+<tr><td>Temperatura da água de arrefecimento</td><td>Saúde do arrefecimento</td></tr>
+<tr><td>Pressões de alta e baixa e temperaturas de descarga e sucção</td><td>Ciclo frigorífico, SH e carga</td></tr>
+<tr><td>Temperaturas de insuflamento e retorno nas evaporadoras</td><td>Desempenho no ambiente</td></tr>
+<tr><td>Nível do reservatório de óleo</td><td>Consumo de óleo</td></tr>
+<tr><td>Histórico de alarmes</td><td>Falhas que se repetem</td></tr></table>
+</div></details>
+
+<details id="g9"><summary><span>Capítulo 9</span>Manutenção por horas de motor</summary><div class="sec">
+<p>No GHP a manutenção é marcada principalmente pelas <b>horas de funcionamento do motor</b>, mostradas no controle. Cada fabricante tem a sua tabela; em muitos modelos existe uma revisão grande por volta das 10.000 horas. Siga a tabela do manual do seu modelo.</p>
+<h3>Itens que costumam aparecer na revisão</h3>
+<ul><li>Troca do óleo do motor e do filtro de óleo.</li>
+<li>Troca das velas de ignição e inspeção de cabos e bobinas.</li>
+<li>Limpeza ou troca do filtro de ar.</li>
+<li>Inspeção e troca de correias; conferência da embreagem.</li>
+<li>Regulagem de folga de válvulas do motor, quando o fabricante pede.</li>
+<li>Limpeza do sensor de posição e conferência da folga.</li>
+<li>Troca do líquido de arrefecimento no prazo.</li>
+<li>Reposição do material do neutralizador de condensado e limpeza do dreno.</li>
+<li>Inspeção do escape e do silenciador.</li>
+<li>Teste de vazamento de gás nas conexões da unidade.</li></ul>
+<h3>Entre as revisões</h3>
+<ul><li>Limpeza das serpentinas externas e conferência dos ventiladores.</li>
+<li>Filtros das evaporadoras e drenos.</li>
+<li>Leituras de operação e comparação com o histórico.</li></ul>
+<div class="box ok">No app, a aula <b>Revisão de 10.000 horas do GHP</b>, no nível Preventiva, mostra a revisão passo a passo.</div>
+</div></details>
+
+<details id="g10"><summary><span>Capítulo 10</span>Diagnóstico por sintoma</summary><div class="sec">
+<p>Leia o código no display e consulte o significado na <b>Consulta de alarmes</b> do app (GHP LG e GHP Panasonic). Depois confirme com medições.</p>
+<table><tr><th>Sintoma</th><th>Causas mais comuns</th><th>O que verificar</th></tr>
+<tr><td>Motor não pega (falha de partida)</td><td>Gás fechado ou com pressão baixa, filtro de ar sujo, vela ou bobina com defeito, sensor de posição, compressão baixa, bateria ou motor de partida fraco</td><td>Registro e pressão de gás, filtro, velas, bobinas, sensor de posição, partida</td></tr>
+<tr><td>Motor pega e morre</td><td>Queda de pressão de gás em carga, entrada de ar falsa, mistura errada, dreno de condensado entupido</td><td>Pressão dinâmica do gás, mangueiras de admissão, dreno e escape</td></tr>
+<tr><td>Temperatura alta do motor</td><td>Pouco líquido de arrefecimento, bomba d'água, radiador sujo, válvula termostática, ventilador</td><td>Nível, vazamentos, bomba, radiador</td></tr>
+<tr><td>Óleo baixo ou alarme de óleo</td><td>Reservatório vazio, sistema de reposição travado, consumo alto</td><td>Nível do reservatório, reposição automática, sinais de vazamento</td></tr>
+<tr><td>Falha de rotação ou vibração</td><td>Vela falhando, correia patinando, embreagem, suportes do motor</td><td>Ignição, correia, embreagem, coxins</td></tr>
+<tr><td>Pressão de alta elevada</td><td>Serpentina externa suja, ventilador, excesso de fluido, ar no circuito</td><td>Limpeza, ventiladores, carga, SC</td></tr>
+<tr><td>Pressão de baixa baixa</td><td>Falta de fluido, filtros das evaporadoras sujos, válvula de expansão eletrônica, restrição</td><td>Vazamentos, filtros, SH, EEVs</td></tr>
+<tr><td>Erro de comunicação</td><td>Cabo solto, polaridade, endereçamento, cabo perto de força</td><td>Cabos, emendas, endereçamento</td></tr></table>
+</div></details>
+
+<details id="g11"><summary><span>Capítulo 11</span>Segurança no serviço</summary><div class="sec">
+<ul><li><b>Gás:</b> feche o registro antes de mexer na linha de gás do equipamento. Teste vazamento com espuma ou detector. Serviço na rede de gás do prédio é de profissional habilitado para gás.</li>
+<li><b>Monóxido de carbono:</b> não trabalhe com o motor ligado em local fechado. Use detector de CO.</li>
+<li><b>Partes quentes:</b> escape, silenciador, bloco do motor e líquido de arrefecimento queimam. Espere esfriar.</li>
+<li><b>Partes móveis:</b> correias, polias e ventiladores podem partir sozinhos pelo controle. Desligue, bloqueie e etiquete antes de pôr a mão.</li>
+<li><b>Elétrica:</b> bloqueio e teste de ausência de tensão; trabalho elétrico conforme a NR-10.</li>
+<li><b>Condensado ácido e óleo usado:</b> use luvas e óculos e descarte conforme as regras ambientais.</li>
+<li><b>Fluido refrigerante:</b> recolha, não solte no ambiente. Nitrogênio sempre com regulador.</li></ul>
+</div></details>
+
+<p class="foot">Apostila WWM · GHP · versão 1 · WWM Eficiência Energética<br>Material educativo. No serviço, siga sempre o manual do fabricante e as normas de segurança.</p>
+</main>
+<script>document.getElementById('pr').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true});setTimeout(function(){window.print()},150)};
+document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true;})});</script>
+</body></html>
