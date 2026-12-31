@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apostila WWM · VRF</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root{--g:#1ea84b;--gd:#0b3d2a;--ink:#13201a;--mut:#4f6158;--bg:#eef3ef;--card:#fff;--acc:#ff7a1a;--line:#d6e2da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+header a{color:#fff;text-decoration:none;font-weight:800;font-size:15px;background:rgba(255,255,255,.18);border-radius:22px;padding:8px 14px}
+header b{font-size:18px;flex:1}
+header button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:22px;padding:8px 14px;font:800 15px system-ui}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.cover{background:var(--gd);color:#fff;border-radius:22px;padding:26px 22px;margin-bottom:16px}
+.cover small{color:#9fd6b4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.cover h1{margin:6px 0 8px;font-size:30px;line-height:1.15}
+.cover p{margin:0;color:#cfe7d8}
+.toc{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.toc h2{margin:0 0 8px;font-size:18px}
+.toc ol{margin:0;padding-left:22px}.toc li{margin:4px 0}.toc a{color:var(--gd);font-weight:600;text-decoration:none}
+details{background:var(--card);border-radius:18px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:16px 46px 16px 18px;font-weight:800;font-size:19px;position:relative;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:var(--g);font-weight:700}
+details[open] summary::after{content:"–"}
+summary span{display:block;color:var(--g);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.sec{padding:0 18px 18px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--gd)}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#e3f1e8}
+.box{background:#fff4e8;border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px;margin:12px 0}
+.ok{background:#e6f5ec;border-left-color:var(--g)}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3ef;border-radius:8px;padding:8px 10px;display:block;margin:8px 0;font-size:15px}
+.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:24px}
+@media print{header,.toc{display:none}details{break-inside:avoid-page}body{background:#fff}details>.sec{display:block}}
+</style>
+</head>
+<body><script src="ativ.js"></script>
+<header><a href="./">‹ App</a><b>Apostila · VRF</b><button id="pr" type="button">Salvar PDF</button></header>
+<main>
+<div class="cover"><small>Academia WWM · Apostila 3</small><h1>VRF: um sistema, muitos ambientes</h1><p>Material próprio da WWM Eficiência Energética para consulta e estudo. Use junto com as aulas do app e, no serviço, siga sempre o manual do fabricante do equipamento.</p></div>
+
+<nav class="toc"><h2>Sumário</h2><ol>
+<li><a href="#v1">O que é VRF</a></li>
+<li><a href="#v2">Como o VRF controla a capacidade</a></li>
+<li><a href="#v3">Bomba de calor × recuperação de calor</a></li>
+<li><a href="#v4">Unidade externa</a></li>
+<li><a href="#v5">Unidades internas</a></li>
+<li><a href="#v6">Tubulação e derivações</a></li>
+<li><a href="#v7">Estanqueidade, vácuo e carga</a></li>
+<li><a href="#v8">Elétrica, comunicação e endereçamento</a></li>
+<li><a href="#v9">Partida e teste</a></li>
+<li><a href="#v10">Manutenção preventiva</a></li>
+<li><a href="#v11">Diagnóstico por sintoma</a></li>
+<li><a href="#v12">Segurança no serviço</a></li>
+</ol></nav>
+
+<details id="v1" open><summary><span>Capítulo 1</span>O que é VRF</summary><div class="sec">
+<p>VRF quer dizer <i>Variable Refrigerant Flow</i>: fluxo de refrigerante variável. É um sistema em que <b>uma unidade externa</b> (ou um conjunto de módulos) atende <b>muitas unidades internas</b>, ligadas por uma única rede de tubulação de cobre com fluido refrigerante. Cada ambiente tem seu controle, e a unidade externa ajusta quanto fluido manda conforme a soma do que os ambientes pedem.</p>
+<h3>VRF × chiller × split</h3>
+<table><tr><th></th><th>Split</th><th>VRF</th><th>Chiller</th></tr>
+<tr><td>Fluido que vai até o ambiente</td><td>Refrigerante</td><td>Refrigerante</td><td>Água gelada</td></tr>
+<tr><td>Internas por externa</td><td>1 (ou poucas)</td><td>Muitas</td><td>Fan coils sem limite de fluido</td></tr>
+<tr><td>Onde é comum</td><td>Residências e salas</td><td>Escritórios, hotéis, lojas, clínicas</td><td>Shoppings, hospitais, grandes prédios</td></tr></table>
+<p>Nomes comerciais variam por fabricante (Multi V, VRV, Mini VRF etc.), mas a lógica é a mesma.</p>
+</div></details>
+
+<details id="v2"><summary><span>Capítulo 2</span>Como o VRF controla a capacidade</summary><div class="sec">
+<ul><li><b>Compressor inverter:</b> o inversor de frequência muda a rotação do compressor. Pouca carga, rotação baixa; muita carga, rotação alta. Sistemas maiores combinam compressores inverter com compressores de rotação fixa.</li>
+<li><b>Válvula de expansão eletrônica (EEV) em cada interna:</b> um motor de passo abre e fecha a válvula para entregar o fluido certo àquele ambiente, controlando o superaquecimento (no frio) ou o subresfriamento (no aquecimento).</li>
+<li><b>Sensores:</b> temperatura de entrada e saída de cada serpentina, temperatura do ar, pressões de alta e baixa, temperatura de descarga. Com eles a placa decide rotação, aberturas e ventiladores.</li></ul>
+<div class="box ok"><b>Na prática:</b> sensor descalibrado ou fora do lugar engana o sistema inteiro. Antes de trocar placa ou válvula, confira os sensores.</div>
+</div></details>
+
+<details id="v3"><summary><span>Capítulo 3</span>Bomba de calor × recuperação de calor</summary><div class="sec">
+<ul><li><b>Só frio:</b> todas as internas resfriam.</li>
+<li><b>Bomba de calor (heat pump):</b> o sistema todo resfria <i>ou</i> aquece. A válvula de 4 vias da externa inverte o ciclo. Todas as internas no mesmo modo ao mesmo tempo. Em geral, 2 tubos.</li>
+<li><b>Recuperação de calor (heat recovery):</b> algumas internas resfriam enquanto outras aquecem. O calor tirado de um ambiente vai para outro, o que economiza energia. Usa caixas seletoras de modo (o nome muda por fabricante) e, conforme o sistema, 2 ou 3 tubos.</li></ul>
+<p>Saber qual é o tipo é o primeiro passo para ler pressões e entender alarmes de modo conflitante.</p>
+</div></details>
+
+<details id="v4"><summary><span>Capítulo 4</span>Unidade externa</summary><div class="sec">
+<table><tr><th>Parte</th><th>Função</th></tr>
+<tr><td>Compressor(es) inverter e de rotação fixa</td><td>Comprimem o fluido e variam a capacidade</td></tr>
+<tr><td>Inversor (placa de potência)</td><td>Controla a rotação do compressor e dos ventiladores DC</td></tr>
+<tr><td>Separador de óleo</td><td>Devolve ao compressor o óleo que sai na descarga</td></tr>
+<tr><td>Acumulador de sucção</td><td>Segura líquido para não chegar ao compressor</td></tr>
+<tr><td>Válvula de 4 vias</td><td>Inverte o ciclo (frio/calor)</td></tr>
+<tr><td>Serpentina e ventiladores</td><td>Condensam no frio e evaporam no aquecimento</td></tr>
+<tr><td>EEV da externa, solenoides e válvulas de retenção</td><td>Controle do fluxo, degelo e retorno de óleo</td></tr>
+<tr><td>Transdutores de pressão e sensores de temperatura</td><td>Informação para o controle</td></tr>
+<tr><td>Válvulas de serviço</td><td>Isolam a externa da tubulação</td></tr></table>
+<h3>Módulos combinados</h3>
+<p>Em sistemas grandes, dois ou mais módulos trabalham juntos: um principal e os demais escravos, com tubo de equalização de óleo ou lógica de retorno de óleo, conforme o fabricante. A instalação dos tubos entre módulos segue desenho próprio do manual.</p>
+<h3>Retorno de óleo e degelo</h3>
+<p>O sistema faz ciclos automáticos de <b>retorno de óleo</b>, abrindo as válvulas para trazer de volta o óleo que ficou na tubulação, e de <b>degelo</b> no aquecimento. Durante esses ciclos as internas podem parar de soprar ar quente ou fazer barulho de fluido. Isso é normal.</p>
+</div></details>
+
+<details id="v5"><summary><span>Capítulo 5</span>Unidades internas</summary><div class="sec">
+<ul><li><b>Tipos:</b> cassete (1, 2 ou 4 vias), dutada (baixa, média e alta pressão estática), hi-wall, piso-teto, console e unidades de ar externo.</li>
+<li><b>Dentro de cada uma:</b> serpentina, ventilador, EEV, sensores de ar e de tubo, placa, bomba de dreno (em cassetes e algumas dutadas) e boia de nível.</li>
+<li><b>Capacidade combinada:</b> a soma das internas pode passar da capacidade da externa até o limite que o fabricante permite, porque nem todos os ambientes pedem carga máxima ao mesmo tempo.</li>
+<li><b>Dutadas:</b> precisam de ajuste da pressão estática conforme a rede de dutos. Duto mal ajustado dá pouca vazão, gelo na serpentina ou ruído.</li></ul>
+</div></details>
+
+<details id="v6"><summary><span>Capítulo 6</span>Tubulação e derivações</summary><div class="sec">
+<ul><li><b>Limites do fabricante:</b> comprimento total da tubulação, comprimento até a interna mais distante, distância depois da primeira derivação e desníveis entre externa e internas e entre internas. Fora dos limites o sistema não entrega capacidade e pode ter problema de retorno de óleo.</li>
+<li><b>Diâmetros:</b> definidos pela capacidade a jusante de cada trecho, pela tabela do manual. Usar diâmetro menor "porque é o que tinha" derruba o desempenho.</li>
+<li><b>Derivações (Y, refnets, joints):</b> use as do fabricante. Instale na posição pedida: geralmente na horizontal com as saídas no mesmo plano, ou na vertical, sem inclinar fora da tolerância. Mantenha o trecho reto mínimo antes e depois da derivação.</li>
+<li><b>Coletores (headers):</b> só onde o manual permite.</li>
+<li><b>Tubo:</b> cobre próprio para refrigeração, limpo e seco, com as pontas tampadas durante a obra.</li>
+<li><b>Isolamento:</b> em todas as linhas, na espessura certa, inclusive nas derivações e nas conexões, para não condensar.</li></ul>
+</div></details>
+
+<details id="v7"><summary><span>Capítulo 7</span>Estanqueidade, vácuo e carga</summary><div class="sec">
+<h3>Solda</h3>
+<p>Solde passando nitrogênio de baixa vazão por dentro do tubo. Sem nitrogênio forma carepa (óxido) que solta, entope a EEV e o filtro e contamina o óleo.</p>
+<h3>Teste de estanqueidade</h3>
+<ol><li>Com as válvulas de serviço da externa fechadas, pressurize a tubulação com nitrogênio seco, em etapas, até a pressão de teste do manual.</li>
+<li>Procure vazamento com espuma em todas as soldas, porcas e derivações.</li>
+<li>Deixe pressurizado pelo tempo pedido e compare a pressão, corrigindo pela temperatura.</li></ol>
+<h3>Vácuo</h3>
+<ul><li>Bomba de vácuo em bom estado, óleo da bomba limpo, mangueiras curtas e de bitola adequada.</li>
+<li>Puxe vácuo pelas linhas de líquido e de gás até o valor do manual (em geral abaixo de 500 mícrons), feche e observe se o vacuômetro segura. Se subir e estabilizar, ainda há umidade; se subir sem parar, há vazamento.</li></ul>
+<h3>Carga adicional</h3>
+<ul><li>A externa vem com carga de fábrica. A carga adicional é calculada pelo comprimento e diâmetro da <b>linha de líquido</b>, pela tabela do fabricante, às vezes com um valor a mais por tipo de interna.</li>
+<li>Pese a carga com balança. R-410A e outros blends entram na fase líquida, com o cilindro na posição certa.</li>
+<li>Anote a carga total na etiqueta da externa. Ela será necessária em qualquer manutenção futura.</li></ul>
+</div></details>
+
+<details id="v8"><summary><span>Capítulo 8</span>Elétrica, comunicação e endereçamento</summary><div class="sec">
+<ul><li><b>Alimentação:</b> externa e internas com a tensão, a proteção e a bitola de cabo do manual. Em muitos sistemas as internas são alimentadas por um circuito comum e precisam estar todas energizadas para a comunicação funcionar.</li>
+<li><b>Sequência de fases</b> na externa trifásica: invertida ou faltando, o sistema bloqueia com alarme.</li>
+<li><b>Cabo de comunicação:</b> o tipo pedido (normalmente blindado), com a polaridade correta, sem emendas mal feitas, malha aterrada em um ponto só e longe dos cabos de força.</li>
+<li><b>Endereçamento:</b> automático (pela externa) ou manual (chaves na placa das internas). Endereço repetido ou faltando dá erro de comunicação ou de quantidade de internas.</li>
+<li><b>Controles:</b> controle individual com fio, sem fio, central, e integração com automação predial pelo gateway do fabricante.</li></ul>
+</div></details>
+
+<details id="v9"><summary><span>Capítulo 9</span>Partida e teste</summary><div class="sec">
+<h3>Antes de ligar</h3>
+<ul><li>Teste de estanqueidade aprovado, vácuo feito e carga adicional pesada.</li>
+<li>Válvulas de serviço totalmente abertas.</li>
+<li>Aquecedor de cárter energizado pelo tempo do manual antes da partida.</li>
+<li>Dreno testado com água em cada interna.</li>
+<li>Endereçamento concluído e número de internas reconhecido pela externa.</li></ul>
+<h3>Durante o teste</h3>
+<ul><li>Rode o teste de funcionamento (test run) da externa.</li>
+<li>Confira em cada interna a temperatura de insuflamento e retorno, o ruído e o dreno.</li>
+<li>Anote pressões, temperaturas de descarga, rotação dos compressores e correntes.</li>
+<li>Use o software ou a ferramenta de serviço do fabricante, quando houver, para gravar as leituras de comissionamento. Elas viram a referência para comparar no futuro.</li></ul>
+</div></details>
+
+<details id="v10"><summary><span>Capítulo 10</span>Manutenção preventiva</summary><div class="sec">
+<p>Lista de referência. A periodicidade e os itens exatos vêm do manual do fabricante e do plano de manutenção (PMOC) do cliente.</p>
+<h3>Unidades internas</h3>
+<ul><li>Limpeza dos filtros de ar (em ambientes com poeira, com mais frequência).</li>
+<li>Limpeza da serpentina, da bandeja e do dreno; teste da bomba de dreno e da boia.</li>
+<li>Conferência do ventilador, ruídos e fixação.</li>
+<li>Higienização conforme o PMOC.</li></ul>
+<h3>Unidade externa</h3>
+<ul><li>Limpeza da serpentina e conferência dos ventiladores.</li>
+<li>Reaperto das conexões elétricas com o equipamento desenergizado e bloqueado.</li>
+<li>Leitura de pressões, temperaturas, correntes e histórico de alarmes.</li>
+<li>Inspeção de vazamentos, vibração, isolamento e suportes da tubulação.</li>
+<li>Limpeza dos dissipadores da placa inverter (pó acumulado faz a placa esquentar e reduzir a rotação).</li></ul>
+</div></details>
+
+<details id="v11"><summary><span>Capítulo 11</span>Diagnóstico por sintoma</summary><div class="sec">
+<p>Leia o código no controle ou no display da externa e consulte na <b>Consulta de alarmes</b> do app (LG Multi V). Depois confirme medindo.</p>
+<table><tr><th>Sintoma</th><th>Causas mais comuns</th><th>O que verificar</th></tr>
+<tr><td>Erro de comunicação</td><td>Cabo solto ou invertido, interna sem energia, endereço repetido, cabo perto de força, placa com defeito</td><td>Alimentação de todas as internas, cabo e polaridade, endereçamento</td></tr>
+<tr><td>Uma interna não gela</td><td>Filtro sujo, EEV travada, sensor de tubo com defeito, endereço trocado, ventilador</td><td>Filtro, temperaturas de entrada e saída da serpentina, EEV, sensores</td></tr>
+<tr><td>Nenhuma interna gela bem</td><td>Falta de fluido, serpentina externa suja, válvula de serviço fechada, compressor limitado</td><td>Pressões, SH, vazamentos, limpeza, alarmes de proteção</td></tr>
+<tr><td>Interna pinga água</td><td>Dreno entupido, sem caimento, bomba de dreno parada, isolamento faltando</td><td>Dreno, bomba, boia, isolamento das linhas</td></tr>
+<tr><td>Pressão de alta elevada</td><td>Serpentina externa suja, ventilador, ar recirculando na externa, excesso de fluido</td><td>Limpeza, ventiladores, espaço em volta da externa, carga</td></tr>
+<tr><td>Temperatura de descarga alta</td><td>Falta de fluido, EEV restringindo, filtro de linha entupido</td><td>Carga, EEVs, filtros, SH</td></tr>
+<tr><td>Erro de inverter ou de corrente</td><td>Tensão fora da faixa, fase faltando, placa ou módulo de potência, compressor com problema</td><td>Tensão por fase, conexões, isolamento do compressor, dissipador</td></tr>
+<tr><td>Alarme de sensor</td><td>Sensor aberto ou em curto, conector solto, cabo danificado</td><td>Medir a resistência e comparar com a tabela do fabricante</td></tr></table>
+</div></details>
+
+<details id="v12"><summary><span>Capítulo 12</span>Segurança no serviço</summary><div class="sec">
+<ul><li><b>Capacitores da placa inverter</b> continuam carregados depois de desligar. Espere o tempo do manual e meça a tensão no barramento DC antes de tocar.</li>
+<li><b>Bloqueio e etiquetagem</b> antes de qualquer serviço elétrico; trabalho elétrico conforme a NR-10.</li>
+<li><b>Pressões altas:</b> o R-410A trabalha com pressões bem maiores que o R-22. Use manifold, mangueiras e cilindros próprios para ele.</li>
+<li><b>Fluidos A2L</b> (como o R-32), levemente inflamáveis: sem chama ou faísca perto de vazamento, ambiente ventilado e ferramentas adequadas.</li>
+<li><b>Muito fluido em ambiente pequeno:</b> o VRF tem muitos quilos de fluido na rede. Um vazamento grande em sala pequena e fechada pode baixar o oxigênio. Por isso existem limites de concentração no projeto e, em alguns casos, detectores. Ventile antes de entrar.</li>
+<li><b>Recolhimento:</b> nunca solte fluido na atmosfera. Nitrogênio sempre com regulador.</li>
+<li><b>Altura:</b> internas no forro e externas em telhado exigem os cuidados de trabalho em altura (NR-35).</li></ul>
+</div></details>
+
+<p class="foot">Apostila WWM · VRF · versão 1 · WWM Eficiência Energética<br>Material educativo. No serviço, siga sempre o manual do fabricante e as normas de segurança.</p>
+</main>
+<script>document.getElementById('pr').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true});setTimeout(function(){window.print()},150)};
+document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true;})});</script>
+</body></html>
