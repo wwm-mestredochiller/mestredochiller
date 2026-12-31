@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apostila WWM · Chiller</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root{--g:#1ea84b;--gd:#0b3d2a;--ink:#13201a;--mut:#4f6158;--bg:#eef3ef;--card:#fff;--acc:#ff7a1a;--line:#d6e2da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+header a{color:#fff;text-decoration:none;font-weight:800;font-size:15px;background:rgba(255,255,255,.18);border-radius:22px;padding:8px 14px}
+header b{font-size:18px;flex:1}
+header button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:22px;padding:8px 14px;font:800 15px system-ui}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.cover{background:var(--gd);color:#fff;border-radius:22px;padding:26px 22px;margin-bottom:16px}
+.cover small{color:#9fd6b4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.cover h1{margin:6px 0 8px;font-size:30px;line-height:1.15}
+.cover p{margin:0;color:#cfe7d8}
+.toc{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.toc h2{margin:0 0 8px;font-size:18px}
+.toc ol{margin:0;padding-left:22px}.toc li{margin:4px 0}.toc a{color:var(--gd);font-weight:600;text-decoration:none}
+details{background:var(--card);border-radius:18px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:16px 46px 16px 18px;font-weight:800;font-size:19px;position:relative;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:var(--g);font-weight:700}
+details[open] summary::after{content:"–"}
+summary span{display:block;color:var(--g);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.sec{padding:0 18px 18px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--gd)}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#e3f1e8}
+.box{background:#fff4e8;border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px;margin:12px 0}
+.ok{background:#e6f5ec;border-left-color:var(--g)}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3ef;border-radius:8px;padding:8px 10px;display:block;margin:8px 0;font-size:15px}
+.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:24px}
+@media print{header,.toc{display:none}details{break-inside:avoid-page}body{background:#fff}details>.sec{display:block}}
+</style>
+</head>
+<body><script src="ativ.js"></script>
+<header><a href="./">‹ App</a><b>Apostila · Chiller</b><button id="pr" type="button">Salvar PDF</button></header>
+<main>
+<div class="cover"><small>Academia WWM · Apostila 1</small><h1>Chiller: do básico ao diagnóstico</h1><p>Material próprio da WWM Eficiência Energética para consulta e estudo. Use junto com as aulas do app e, no serviço, siga sempre o manual do fabricante do equipamento.</p></div>
+
+<nav class="toc"><h2>Sumário</h2><ol>
+<li><a href="#c1">Fundamentos que o técnico precisa dominar</a></li>
+<li><a href="#c2">O que é um chiller e onde ele entra no prédio</a></li>
+<li><a href="#c3">O ciclo de refrigeração dentro do chiller</a></li>
+<li><a href="#c4">Compressores: scroll, parafuso e centrífugo</a></li>
+<li><a href="#c5">Evaporador e condensador</a></li>
+<li><a href="#c6">Circuito de água gelada</a></li>
+<li><a href="#c7">Torre de resfriamento</a></li>
+<li><a href="#c8">Chiller de absorção</a></li>
+<li><a href="#c9">Óleo e lubrificação</a></li>
+<li><a href="#c10">Leituras de operação</a></li>
+<li><a href="#c11">Manutenção preventiva</a></li>
+<li><a href="#c12">Diagnóstico por sintoma</a></li>
+<li><a href="#c13">Segurança no serviço</a></li>
+<li><a href="#c14">Fórmulas e conversões</a></li>
+</ol></nav>
+
+<details id="c1" open><summary><span>Capítulo 1</span>Fundamentos que o técnico precisa dominar</summary><div class="sec">
+<h3>Calor e temperatura</h3>
+<p>Temperatura diz o quanto um corpo está quente. Calor é a energia que passa do mais quente para o mais frio. Um chiller não "produz frio": ele tira calor da água do prédio e joga esse calor para fora, no ar ou na água da torre.</p>
+<h3>Calor sensível e calor latente</h3>
+<p><b>Sensível</b> é o calor que muda a temperatura sem mudar o estado (a água gelada esquentando de 7 °C para 12 °C). <b>Latente</b> é o calor que muda o estado sem mudar a temperatura (o fluido evaporando dentro do evaporador). O ciclo de refrigeração usa o calor latente, que carrega muito mais energia por quilo de fluido.</p>
+<h3>Pressão e temperatura de saturação</h3>
+<p>Enquanto o fluido está mudando de estado (líquido + vapor juntos), pressão e temperatura andam presas uma à outra. Cada pressão corresponde a uma temperatura de saturação, que você lê na tabela P-T do app. É por isso que o manômetro serve de "termômetro" do evaporador e do condensador.</p>
+<div class="box ok"><b>Lembre:</b> manômetro mede pressão manométrica (relativa à atmosfera). As tabelas do app usam pressão manométrica. Em bar absoluto, some cerca de 1 bar.</div>
+<h3>Superaquecimento (SH)</h3>
+<p>É quanto o vapor está acima da temperatura de saturação na saída do evaporador.</p>
+<span class="f">SH = temperatura do tubo de sucção − temperatura de saturação da sucção</span>
+<p>SH baixo demais arrisca mandar líquido para o compressor. SH alto demais indica evaporador "faminto": pouco fluido, válvula de expansão fechando demais ou filtro restringindo. O valor certo depende do equipamento e do tipo de válvula; confira no manual.</p>
+<h3>Subresfriamento (SC)</h3>
+<p>É quanto o líquido está abaixo da temperatura de saturação na saída do condensador.</p>
+<span class="f">SC = temperatura de saturação da descarga − temperatura do tubo de líquido</span>
+<p>SC baixo costuma indicar falta de fluido ou condensador sem conseguir condensar. SC alto pode indicar excesso de fluido ou líquido acumulado no condensador.</p>
+<h3>Unidades que aparecem todo dia</h3>
+<table><tr><th>Grandeza</th><th>Equivalência</th></tr>
+<tr><td>1 TR (tonelada de refrigeração)</td><td>12.000 BTU/h ≈ 3,517 kW ≈ 3.024 kcal/h</td></tr>
+<tr><td>1 kW</td><td>≈ 860 kcal/h ≈ 3.412 BTU/h</td></tr>
+<tr><td>1 bar</td><td>≈ 14,5 psi = 100 kPa</td></tr>
+<tr><td>°C → °F</td><td>°F = °C × 1,8 + 32</td></tr>
+<tr><td>Diferença de 1 K</td><td>= diferença de 1 °C</td></tr></table>
+</div></details>
+
+<details id="c2"><summary><span>Capítulo 2</span>O que é um chiller e onde ele entra no prédio</summary><div class="sec">
+<p>O chiller é uma máquina que resfria água (ou água com glicol). Essa água gelada vai por tubulação até fan coils e climatizadores espalhados pelo prédio, troca calor com o ar dos ambientes e volta mais quente para o chiller. Valores típicos de projeto são água saindo a 7 °C e voltando a 12 °C, mas cada instalação tem o seu.</p>
+<h3>Os três circuitos</h3>
+<ol><li><b>Circuito de água gelada:</b> chiller → bombas → fan coils → volta ao chiller.</li>
+<li><b>Circuito frigorífico:</b> o fluido refrigerante dentro do chiller (compressor, condensador, expansão, evaporador).</li>
+<li><b>Rejeição de calor:</b> o calor sai pelo ar (chiller a ar, com ventiladores e serpentina) ou pela água de condensação que vai até a torre de resfriamento (chiller a água).</li></ol>
+<h3>Chiller a ar × chiller a água</h3>
+<table><tr><th></th><th>A ar</th><th>A água</th></tr>
+<tr><td>Onde rejeita calor</td><td>Serpentina com ventiladores, no ar externo</td><td>Condensador casco e tubo + torre de resfriamento</td></tr>
+<tr><td>Instalação</td><td>Mais simples, fica na área externa</td><td>Casa de máquinas, torre, bombas de condensação</td></tr>
+<tr><td>Eficiência</td><td>Menor, depende muito da temperatura do ar</td><td>Maior, condensa mais frio</td></tr>
+<tr><td>Ponto de atenção</td><td>Serpentina suja, ventilador parado, sol forte</td><td>Tubos incrustados, tratamento de água, vazão da torre</td></tr></table>
+</div></details>
+
+<details id="c3"><summary><span>Capítulo 3</span>O ciclo de refrigeração dentro do chiller</summary><div class="sec">
+<ol><li><b>Compressor:</b> aspira vapor de baixa pressão e o comprime. Sai vapor quente de alta pressão (descarga).</li>
+<li><b>Condensador:</b> o vapor quente perde calor para o ar ou para a água da torre e vira líquido de alta pressão.</li>
+<li><b>Filtro secador e visor:</b> retêm umidade e sujeira; o visor mostra se o líquido passa sem bolhas e se há umidade (indicador de cor).</li>
+<li><b>Dispositivo de expansão:</b> válvula termostática, eletrônica, orifício ou boia. Derruba a pressão e controla quanto fluido entra no evaporador.</li>
+<li><b>Evaporador:</b> o fluido evapora a baixa temperatura, tirando calor da água gelada. Sai vapor e volta ao compressor.</li></ol>
+<div class="box"><b>Lado de alta:</b> da descarga do compressor até a entrada da expansão. <b>Lado de baixa:</b> da saída da expansão até a sucção do compressor. Saber de que lado você está é a base para ler manômetro e procurar defeito.</div>
+<h3>Evaporador inundado × expansão direta (DX)</h3>
+<p>No <b>DX</b> o fluido passa por dentro dos tubos e sai superaquecido; a válvula de expansão regula pelo SH. No <b>inundado</b> (comum em parafuso e centrífugo grandes) os tubos de água ficam mergulhados no fluido líquido do casco; o controle é feito por nível e o SH na sucção é pequeno.</p>
+</div></details>
+
+<details id="c4"><summary><span>Capítulo 4</span>Compressores: scroll, parafuso e centrífugo</summary><div class="sec">
+<table><tr><th>Tipo</th><th>Como funciona</th><th>Onde aparece</th><th>Controle de capacidade</th></tr>
+<tr><td>Scroll</td><td>Duas espirais, uma fixa e uma orbitando, prendem e comprimem o gás</td><td>Chillers pequenos e médios, vários compressores em tandem</td><td>Liga/desliga em etapas; alguns têm inverter ou modulação digital</td></tr>
+<tr><td>Parafuso</td><td>Dois rotores helicoidais engrenados comprimem o gás ao longo do eixo</td><td>Chillers médios e grandes, a ar e a água</td><td>Válvula de deslizamento (slide valve) ou velocidade variável</td></tr>
+<tr><td>Centrífugo</td><td>Rotor em alta rotação acelera o gás; a velocidade vira pressão no difusor</td><td>Chillers grandes a água</td><td>Pás guia de entrada (IGV) e/ou velocidade variável</td></tr></table>
+<h3>Pontos de atenção por tipo</h3>
+<ul><li><b>Scroll:</b> sensível a retorno de líquido e a sequência de fases invertida (gira ao contrário, faz barulho e não comprime).</li>
+<li><b>Parafuso:</b> depende muito do óleo (vedação e lubrificação). Acompanhe pressão diferencial de óleo, filtro de óleo e temperatura de descarga.</li>
+<li><b>Centrífugo:</b> pode entrar em <b>surge</b> (o gás volta pelo rotor, com ruído e vibração) quando a pressão de condensação está alta demais para a carga. Água de condensação quente e tubos sujos favorecem o surge.</li></ul>
+</div></details>
+
+<details id="c5"><summary><span>Capítulo 5</span>Evaporador e condensador</summary><div class="sec">
+<h3>Tipos de trocador</h3>
+<ul><li><b>Casco e tubo:</b> água dentro dos tubos e fluido no casco (ou o contrário). Permite limpeza mecânica dos tubos.</li>
+<li><b>Trocador a placas (brasado):</b> compacto, mas entope com facilidade; precisa de filtro na entrada de água.</li>
+<li><b>Serpentina aletada:</b> condensador dos chillers a ar.</li></ul>
+<h3>Approach: o termômetro da sujeira</h3>
+<p>Approach é a diferença entre a temperatura do fluido e a da água em um trocador.</p>
+<span class="f">Approach do evaporador = temp. da água gelada de saída − temp. de saturação do evaporador</span>
+<span class="f">Approach do condensador = temp. de saturação da condensação − temp. da água de condensação de saída</span>
+<p>Anote o approach com o equipamento limpo, no comissionamento ou depois de uma limpeza. Se ele vai subindo mês a mês na mesma carga, os tubos estão sujando (incrustação, lodo, óleo acumulado no evaporador) ou falta fluido. O valor normal varia por modelo; compare com o manual e com o próprio histórico da máquina.</p>
+<h3>Congelamento do evaporador</h3>
+<p>Água parada ou com pouca vazão dentro do evaporador pode congelar e romper tubos. As proteções são fluxostato (ou pressostato diferencial), sensor de temperatura de saída e limite de temperatura de evaporação. Nunca jumpeie fluxostato.</p>
+</div></details>
+
+<details id="c6"><summary><span>Capítulo 6</span>Circuito de água gelada</summary><div class="sec">
+<h3>Componentes</h3>
+<ul><li><b>Bombas:</b> primárias (vazão constante no chiller) e, em sistemas maiores, secundárias (vazão variável para o prédio).</li>
+<li><b>Filtro Y:</b> protege o trocador. Filtro sujo derruba a vazão e dispara alarme de fluxo ou congelamento.</li>
+<li><b>Fluxostato:</b> confirma que há água passando antes de deixar o compressor partir.</li>
+<li><b>Válvulas de 2 e 3 vias</b> nos fan coils: modulam quanta água passa em cada um.</li>
+<li><b>Tanque de expansão, purgadores de ar e válvulas de balanceamento.</b></li></ul>
+<h3>Vazão e capacidade</h3>
+<span class="f">Capacidade (kW) ≈ vazão (m³/h) × ΔT (°C) × 1,163</span>
+<p>Exemplo: 60 m³/h com água entrando a 12 °C e saindo a 7 °C (ΔT 5 °C): 60 × 5 × 1,163 ≈ 349 kW ≈ 99 TR.</p>
+<div class="box"><b>ΔT baixo</b> com o chiller em carga costuma indicar vazão alta demais ou fan coils com válvula aberta sem precisar. <b>ΔT alto</b> pode indicar vazão baixa: filtro sujo, bomba com problema, registro fechado ou ar no sistema.</div>
+<h3>Ar na tubulação</h3>
+<p>Ar dá ruído, cavitação na bomba e fan coil que não gela. Purgue nos pontos altos e confira a pressão do tanque de expansão.</p>
+</div></details>
+
+<details id="c7"><summary><span>Capítulo 7</span>Torre de resfriamento</summary><div class="sec">
+<p>A torre esfria a água de condensação evaporando uma pequena parte dela. Valores comuns de projeto ficam em torno de água entrando a 35 °C e saindo a 29,5 °C, mas dependem do clima e do projeto.</p>
+<h3>Termos da torre</h3>
+<table><tr><th>Termo</th><th>O que é</th></tr>
+<tr><td>Range</td><td>Água quente que entra − água fria que sai</td></tr>
+<tr><td>Approach</td><td>Água fria que sai − temperatura de bulbo úmido do ar</td></tr>
+<tr><td>Enchimento</td><td>Colmeia onde a água escorre e troca calor com o ar</td></tr>
+<tr><td>Bicos e distribuição</td><td>Espalham a água por cima do enchimento</td></tr>
+<tr><td>Eliminador de gotas</td><td>Segura as gotas para não saírem com o ar (deriva)</td></tr>
+<tr><td>Reposição</td><td>Água que entra para repor evaporação, deriva e purga</td></tr>
+<tr><td>Purga</td><td>Descarte de parte da água para controlar a concentração de sais</td></tr></table>
+<h3>O que mais dá problema</h3>
+<ul><li>Bicos entupidos e enchimento com lodo ou incrustação: a água sai quente mesmo com o ventilador girando.</li>
+<li>Correia frouxa, ventilador com pás desreguladas, motor com problema.</li>
+<li>Boia de reposição travada: bacia seca (bomba cavita) ou transbordando.</li>
+<li>Tratamento de água falhando: incrustação nos tubos do condensador, corrosão e risco biológico. A torre precisa de tratamento químico e limpeza periódica feitos por empresa responsável.</li></ul>
+<div class="box"><b>Efeito no chiller:</b> torre ruim = água de condensação quente = pressão de condensação alta = mais consumo, alarme de alta e, no centrífugo, risco de surge.</div>
+</div></details>
+
+<details id="c8"><summary><span>Capítulo 8</span>Chiller de absorção</summary><div class="sec">
+<p>No chiller de absorção não há compressor mecânico. Quem faz o papel de compressor é um par de substâncias: na maioria dos chillers de ar-condicionado, <b>brometo de lítio (LiBr) e água</b>. A água é o refrigerante e o LiBr é o absorvente. A energia vem de calor: vapor, água quente, gases de exaustão ou queima direta de gás.</p>
+<h3>Os quatro vasos</h3>
+<ol><li><b>Evaporador:</b> sob vácuo profundo, a água evapora a baixa temperatura e resfria a água gelada.</li>
+<li><b>Absorvedor:</b> a solução de LiBr concentrada absorve esse vapor e fica diluída.</li>
+<li><b>Gerador:</b> o calor ferve a solução diluída, separa o vapor de água e devolve a solução concentrada.</li>
+<li><b>Condensador:</b> o vapor de água condensa e volta ao evaporador.</li></ol>
+<h3>Cuidados principais</h3>
+<ul><li><b>Vácuo:</b> o sistema trabalha muito abaixo da pressão atmosférica. Entrada de ar derruba a capacidade. A <b>purga</b> retira os gases que não condensam; acompanhe a frequência de purga, porque purga demais indica vazamento.</li>
+<li><b>Cristalização:</b> solução concentrada demais e fria demais vira cristal e trava o circuito. Água de condensação fria demais, queda de energia sem diluição e excesso de calor no gerador favorecem.</li>
+<li><b>Corrosão:</b> o LiBr é corrosivo com oxigênio. Usa-se inibidor, e a solução deve ser analisada periodicamente.</li></ul>
+</div></details>
+
+<details id="c9"><summary><span>Capítulo 9</span>Óleo e lubrificação</summary><div class="sec">
+<ul><li><b>Tipo certo:</b> óleo mineral ou alquilbenzeno costuma ir com R-22; óleos POE ou PVE com HFC (R-134a, R-410A, R-407C). Use sempre o óleo indicado pelo fabricante e não misture.</li>
+<li><b>POE absorve umidade:</b> mantenha a lata fechada e use logo depois de aberta.</li>
+<li><b>Aquecedor de cárter:</b> mantém o óleo aquecido com a máquina parada, para o fluido não se misturar no óleo. Em muitos equipamentos ele deve ficar energizado por horas antes da partida; confira o tempo no manual.</li>
+<li><b>Sinais de problema:</b> visor de óleo baixo, alarme de pressão diferencial de óleo, filtro de óleo com Δp alto, óleo escuro ou com cheiro de queimado (pode indicar queima de motor: faça teste de acidez).</li></ul>
+</div></details>
+
+<details id="c10"><summary><span>Capítulo 10</span>Leituras de operação</summary><div class="sec">
+<p>A melhor ferramenta de diagnóstico é a planilha de leituras feita sempre do mesmo jeito. Com o histórico, o defeito aparece antes de virar parada.</p>
+<table><tr><th>Anotar</th><th>Por quê</th></tr>
+<tr><td>Temperatura de entrada e saída da água gelada</td><td>ΔT e carga do prédio</td></tr>
+<tr><td>Temperatura de entrada e saída da água de condensação (ou do ar externo)</td><td>Desempenho da torre ou do condensador a ar</td></tr>
+<tr><td>Pressões de sucção e descarga por circuito</td><td>Saturação, approach e carga de fluido</td></tr>
+<tr><td>Temperaturas de sucção, descarga e linha de líquido</td><td>SH, SC e temperatura de descarga</td></tr>
+<tr><td>Pressão e nível de óleo</td><td>Lubrificação</td></tr>
+<tr><td>Corrente por fase e tensão</td><td>Carga do motor e desequilíbrio</td></tr>
+<tr><td>% de capacidade, horas e partidas</td><td>Uso e ciclagem</td></tr>
+<tr><td>Alarmes ativos e histórico</td><td>Padrões de falha</td></tr></table>
+</div></details>
+
+<details id="c11"><summary><span>Capítulo 11</span>Manutenção preventiva</summary><div class="sec">
+<p>Lista de referência. A periodicidade e os itens exatos vêm do manual do fabricante e do plano de manutenção (PMOC) do cliente.</p>
+<h3>Mensal</h3>
+<ul><li>Leituras de operação completas e comparação com o histórico.</li>
+<li>Inspeção visual: vazamentos de óleo, ruídos, vibração, isolamento térmico.</li>
+<li>Visor de líquido e indicador de umidade.</li>
+<li>Filtros Y das bombas e funcionamento do fluxostato.</li>
+<li>Torre: bicos, bacia, boia, correias, tratamento de água.</li>
+<li>Chiller a ar: limpeza leve das serpentinas e conferência dos ventiladores.</li></ul>
+<h3>Trimestral / semestral</h3>
+<ul><li>Aperto de conexões elétricas com a máquina desenergizada e bloqueada.</li>
+<li>Teste dos dispositivos de segurança (pressostatos, sensores, intertravamentos), conforme o manual.</li>
+<li>Teste de vazamento nas conexões do circuito frigorífico.</li>
+<li>Calibração e conferência dos sensores e transdutores.</li></ul>
+<h3>Anual</h3>
+<ul><li>Análise de óleo e, se indicado, troca do óleo e dos filtros.</li>
+<li>Limpeza dos tubos do condensador (e do evaporador, quando necessário) e inspeção dos tampos.</li>
+<li>Medição de isolamento do motor do compressor (megômetro).</li>
+<li>Análise de vibração em compressores e bombas grandes.</li>
+<li>Revisão geral da torre: enchimento, eliminador de gotas, estrutura.</li></ul>
+</div></details>
+
+<details id="c12"><summary><span>Capítulo 12</span>Diagnóstico por sintoma</summary><div class="sec">
+<p>Comece sempre pelo alarme do painel e pelas leituras. Depois confirme com medição, nunca só no achismo.</p>
+<table><tr><th>Sintoma</th><th>Causas mais comuns</th><th>O que verificar</th></tr>
+<tr><td>Pressão de descarga alta</td><td>Condensador sujo, ventilador parado, água de condensação quente ou com pouca vazão, ar no sistema, excesso de fluido</td><td>Serpentina, ventiladores, torre, bombas de condensação, approach do condensador, SC</td></tr>
+<tr><td>Pressão de sucção baixa</td><td>Pouca vazão de água gelada, falta de fluido, filtro secador entupido, válvula de expansão restringindo</td><td>Filtro Y, bombas, ΔT da água, SH, visor de líquido, Δt no filtro secador</td></tr>
+<tr><td>Água gelada não chega no setpoint</td><td>Carga maior que a capacidade, compressor limitado por alarme, approach alto, falta de fluido</td><td>% de capacidade, limites ativos, leituras do evaporador</td></tr>
+<tr><td>Alarme de fluxo ou congelamento</td><td>Bomba parada, filtro Y sujo, registro fechado, ar na linha, fluxostato com defeito</td><td>Bombas, filtros, registros, purgadores, fluxostato</td></tr>
+<tr><td>SH muito alto</td><td>Falta de fluido, válvula de expansão fechando, restrição na linha de líquido</td><td>Visor, SC, filtro secador, sensor/bulbo da válvula</td></tr>
+<tr><td>SH muito baixo</td><td>Excesso de fluido, válvula abrindo demais, sensor mal fixado</td><td>Carga, sensor da válvula, risco de retorno de líquido</td></tr>
+<tr><td>Temperatura de descarga alta</td><td>SH alto, relação de compressão alta, falta de fluido</td><td>Pressões, SH, condensação</td></tr>
+<tr><td>Compressor não parte</td><td>Segurança aberta, falta de fase, sequência invertida, temporizador anti-reciclo, intertravamento de bomba</td><td>Alarme, tensão nas três fases, relé de fase, fluxostato</td></tr>
+<tr><td>Desarme por sobrecorrente</td><td>Tensão baixa ou desequilibrada, condensação alta, motor ou contator com defeito</td><td>Tensão e corrente por fase, contatos, isolamento do motor</td></tr></table>
+</div></details>
+
+<details id="c13"><summary><span>Capítulo 13</span>Segurança no serviço</summary><div class="sec">
+<ul><li><b>Bloqueio e etiquetagem:</b> desligue no disjuntor, trave, etiquete e teste ausência de tensão antes de abrir painel ou mexer em motor. O comando do controle não corta a energia.</li>
+<li><b>Trabalho elétrico:</b> só com treinamento e autorização conforme a NR-10, e com EPI adequado.</li>
+<li><b>Fluido refrigerante:</b> nunca solte na atmosfera; recolha com recolhedora e cilindro próprio. Em casa de máquinas, vazamento grande pode tirar o oxigênio do ar: ventile e use detector.</li>
+<li><b>Nitrogênio:</b> use sempre regulador de pressão. Nitrogênio direto do cilindro pode estourar componentes. Nunca use oxigênio ou ar comprimido para teste.</li>
+<li><b>Solda:</b> passe nitrogênio de baixa vazão por dentro do tubo para não formar carepa; tenha extintor por perto e cuide do que está em volta.</li>
+<li><b>Altura e espaço confinado:</b> torres, telhados e tanques exigem os procedimentos e treinamentos das normas aplicáveis (como NR-35 e NR-33).</li>
+<li><b>Água da torre:</b> pode ter contaminação biológica. Use proteção respiratória e luvas na limpeza.</li></ul>
+</div></details>
+
+<details id="c14"><summary><span>Capítulo 14</span>Fórmulas e conversões</summary><div class="sec">
+<span class="f">Capacidade (kW) ≈ vazão de água (m³/h) × ΔT (°C) × 1,163</span>
+<span class="f">Capacidade (TR) ≈ kW ÷ 3,517</span>
+<span class="f">Vazão (m³/h) ≈ kW ÷ (ΔT × 1,163)</span>
+<span class="f">SH = T. sucção − T. saturação da sucção</span>
+<span class="f">SC = T. saturação da descarga − T. linha de líquido</span>
+<span class="f">COP = capacidade frigorífica (kW) ÷ potência elétrica (kW)</span>
+<span class="f">kW/TR = potência elétrica (kW) ÷ capacidade (TR)</span>
+<span class="f">Range da torre = T. água quente − T. água fria</span>
+<span class="f">Approach da torre = T. água fria − T. bulbo úmido</span>
+<span class="f">Desequilíbrio de tensão (%) = maior desvio da média ÷ média × 100</span>
+<p>Para pressão × temperatura dos fluidos, use a <b>Tabela P-T</b> do app. Para converter unidades, use as <b>Calculadoras de bolso</b>.</p>
+</div></details>
+
+<p class="foot">Apostila WWM · Chiller · versão 1 · WWM Eficiência Energética<br>Material educativo. No serviço, siga sempre o manual do fabricante e as normas de segurança.</p>
+</main>
+<script>document.getElementById('pr').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true});setTimeout(function(){window.print()},150)};
+document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true;})});</script>
+</body></html>
